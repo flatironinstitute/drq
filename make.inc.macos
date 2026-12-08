@@ -1,0 +1,27 @@
+# macOS/Homebrew build settings.
+#
+# Apple clang does not provide a Fortran compiler.  Install Homebrew
+# GCC and OpenBLAS/LAPACK, then select this file with:
+#
+#   make MAKE_INC=make.inc.macos ...
+#
+# Override GCC_VER if Homebrew installed another GCC version, e.g.
+# GCC_VER=14.  Override HOMEBREW_PREFIX=/usr/local on Intel Homebrew.
+
+GCC_VER ?= 15
+HOMEBREW_PREFIX ?= /opt/homebrew
+
+FC = gfortran-$(GCC_VER)
+CXX = g++-$(GCC_VER)
+
+FFLAGS = -O3 -ffast-math -funroll-loops -std=legacy \
+	-ffixed-line-length-none -fallow-argument-mismatch
+CXXFLAGS = -O3 -ffast-math -funroll-loops -std=c++17 \
+	-fopenmp-simd
+
+LDFLAGS = -L$(HOMEBREW_PREFIX)/opt/openblas/lib \
+	-L$(HOMEBREW_PREFIX)/opt/lapack/lib
+LAPACK_LIBS = -llapack -lopenblas
+OMPFLAGS = -fopenmp
+CXX_LIBS = -lstdc++
+LIBS =
