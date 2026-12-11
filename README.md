@@ -156,7 +156,8 @@ their results to `examples/data/`; see
 If you use DRQ, please cite this repository and the paper
 
 S. Jiang and L. Greengard, *DMK-accelerated regularized quadrature for
-Laplace layer potentials in three dimensions*, 2026.
+Laplace layer potentials in three dimensions*,
+[arXiv:2612.14285](https://arxiv.org/abs/2612.14285), 2026.
 
 ## Author
 
